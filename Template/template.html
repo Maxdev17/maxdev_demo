@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Name — Clean Landing Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--primary:#2563eb;--accent:#f59e0b;--bg:#f8fafc;--text:#0f172a;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;margin:0;background:var(--bg);color:var(--text);line-height:1.5}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img.logo{width:48px;height:48px;border-radius:8px;object-fit:cover}
+    nav a{margin-left:16px;color:var(--text);text-decoration:none;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;padding:40px 0}
+    @media(min-width:800px){.hero{grid-template-columns:1fr 1fr}}
+    .hero .content h1{font-size:28px;margin:0 0 12px}
+    .hero .content p{color:var(--muted);margin:0 0 18px}
+    .btn{display:inline-block;background:var(--primary);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+    .btn.secondary{background:#fff;color:var(--primary);border:2px solid var(--primary);margin-left:10px}
+    .hero .mock{display:flex;justify-content:center}
+    .card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    .services{display:grid;grid-template-columns:1fr;gap:16px;margin:32px 0}
+    @media(min-width:700px){.services{grid-template-columns:repeat(3,1fr)}}
+    .service h3{margin:0 0 8px}
+    .about{display:flex;gap:20px;align-items:center;flex-direction:column}
+    @media(min-width:900px){.about{flex-direction:row}}
+    .contact{margin:32px 0}
+    .contact form{display:grid;gap:10px}
+    .contact input, .contact textarea{padding:10px;border:1px solid #e5e7eb;border-radius:8px}
+    footer{border-top:1px solid #e6e9ee;padding:16px 0;margin-top:32px;color:var(--muted);font-size:14px}
+    .small{font-size:13px;color:var(--muted)}
+    /* EDITABLE: change primary color in :root to match client brand */
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="https://picsum.photos/seed/logo/80/80" alt="Business Logo" class="logo">
+        <div>
+          <strong id="biz-name">Your Business Name</strong><br>
+          <span class="small" id="biz-tag">Simple tagline goes here</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="content">
+        <h1 id="hero-heading">Grow your business online — affordably</h1>
+        <p id="hero-sub">We build simple, fast websites and social media promos for small businesses. No technical fuss. Live link within 48 hours.</p>
+        <a class="btn" href="#contact">Get Started</a>
+        <a class="btn secondary" href="#services">See Services</a>
+      </div>
+      <div class="mock card">
+        <img src="https://picsum.photos/seed/office/700/420" alt="Office" style="width:100%;border-radius:8px;display:block">
+      </div>
+    </section>
+
+    <section id="services">
+      <h2>Services</h2>
+      <div class="services">
+        <div class="card service">
+          <h3>One-page Website</h3>
+          <p class="small">Landing page with contact & products. Great for small shops and freelancers.</p>
+          <p><strong>From ₦2,000</strong></p>
+        </div>
+        <div class="card service">
+          <h3>Multi-page Site</h3>
+          <p class="small">Home, About, Services, Contact — a basic business website.</p>
+          <p><strong>From ₦7,000</strong></p>
+        </div>
+        <div class="card service">
+          <h3>Domain & Hosting</h3>
+          <p class="small">Setup custom domain + free hosting on Netlify/GitHub Pages.</p>
+          <p><strong>From ₦5,000</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div style="flex:1">
+        <div class="card">
+          <h2>About Us</h2>
+          <p class="small">We help small businesses go online quickly and affordably. Tell us your goals and we'll make you a simple website that converts visitors into customers.</p>
+        </div>
+      </div>
+      <div style="width:320px">
+        <div class="card">
+          <h3>Quick Facts</h3>
+          <ul class="small">
+            <li>Delivery in 24–72 hours</li>
+            <li>Free edits within 48 hours</li>
+            <li>Payment via Bank Transfer / Palmpay</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <!-- Netlify form: keeps it working when hosted on Netlify. Replace email & phone below. -->
+        <form name="contact" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="contact">
+          <label><strong>Your name</strong><br><input type="text" name="name" required placeholder="Full name"></label>
+          <label><strong>Email or Phone</strong><br><input type="text" name="contact" required placeholder="Email or WhatsApp"></label>
+          <label><strong>Message</strong><br><textarea name="message" rows="4" required placeholder="What do you need? (e.g., One-page website)"></textarea></label>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+
+        <p class="small" style="margin-top:12px">Or contact directly: <a href="tel:+2348000000000" id="phone">+234 800 000 0000</a> • <a href="mailto:you@example.com" id="email">you@example.com</a></p>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div class="small">© <span id="year"></span> <strong id="biz-name2">Your Business Name</strong>. All rights reserved.</div>
+        <div class="small">Built with ❤️ — Edit this template to match your brand.</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Quick JS: update year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* QUICK EDIT NOTES:
+     - Change the business name: elements with id="biz-name" and id="biz-name2"
+     - Change contact details: #phone and #email href/text
+     - Change hero heading/subtext: #hero-heading and #hero-sub
+     - Replace images by changing the src attributes (use picsum.photos or your own)
+     - To change colors, edit :root variables at top of the CSS
+     - If you host on Netlify and want contact form submissions, they appear in Netlify dashboard (Forms)
+    */
+  </script>
+</body>
+</html>
